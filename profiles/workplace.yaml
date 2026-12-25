@@ -1,0 +1,15 @@
+facility_id: "hq-main"
+facility_type: "workplace"
+dry_run: true
+quiet_hours:
+  start: "20:00"
+  end: "06:00"
+  suppress_audible_deterrence: true
+thresholds:
+  alert: 0.45
+  containment: 0.75
+  decay_half_life_sec: 120
+actuators:
+  - "reception_prompt"
+  - "turnstile_hold_ttl"
+  - "nac_port_quarantine_mock"
