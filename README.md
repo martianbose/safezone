@@ -1,17 +1,15 @@
 # SafeZone
 
-Policy-driven facility threat scoring, graduated non-lethal deterrence, and human-in-the-loop escalation for workplaces, residences, commercial sites, schools, and hospitals.
-
-- **Dry-run by default:** Mutating actuators require explicit opt-in (`--live-mock`).
-- **Life-safety override first:** Fire, smoke, gas, or egress-alarm events immediately clear containment and log an override.
-- **Auditability:** Append-only SHA-256 hash-chained decision ledger.
-- **Zero hardware required:** Includes a deterministic JSONL scenario simulator and unit tests.
+Facilities often lack auditable, graduated containment that blocks unauthorized access without overriding life-safety egress or leaking raw surveillance streams. SafeZone pairs local policy-driven risk scoring and dry-run-by-default deterrence with a SHA-256 hash-chained decision ledger.
 
 ## Quickstart
 
-pip install -e ".[dev]"
-python -m safezone.cli --profile profiles/workplace.yaml --scenario simulator/scenarios/tailgating.jsonl
-pytest -q
+```bash
+pip install -e ".[dev]" && python -m safezone.cli --profile profiles/workplace.yaml --scenario simulator/scenarios/tailgating.jsonl && pytest -q
+```
+
+- **Architecture:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- **Known Limitations:** v0.1 uses simulated telemetry/actuators (no live ONVIF/RTSPS camera ingest or hardware lock relays) and has not been audited for statutory school/hospital compliance.
 
 ## Sample CLI Output
 
@@ -28,7 +26,3 @@ Followed by: `AUDIT_CHAIN_VALID=True`
 ## Recommended GitHub Topics
 
 `security` · `facility-management` · `policy-engine` · `audit-log` · `python` · `edge-ai`
-
-## Architecture
-
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the dataflow and fail-safe diagram.
