@@ -1,0 +1,14 @@
+facility_id: "med-center-east"
+facility_type: "hospital"
+dry_run: true
+quiet_hours:
+  start: "21:00"
+  end: "06:00"
+  suppress_audible_deterrence: true
+thresholds:
+  alert: 0.50
+  containment: 0.82
+  decay_half_life_sec: 180
+actuators:
+  - "security_desk_prompt"
+  - "pharmacy_door_hold_ttl"

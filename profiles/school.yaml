@@ -1,0 +1,14 @@
+facility_id: "campus-north"
+facility_type: "school"
+dry_run: true
+quiet_hours:
+  start: "19:00"
+  end: "07:00"
+  suppress_audible_deterrence: true
+thresholds:
+  alert: 0.40
+  containment: 0.72
+  decay_half_life_sec: 90
+actuators:
+  - "front_office_prompt"
+  - "vestibule_hold_ttl"
