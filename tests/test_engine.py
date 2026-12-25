@@ -40,3 +40,25 @@ def test_live_mock_requires_both_policy_and_opt_in():
     enabled = FacilityEngine(policy=replace(policy, dry_run=False), allow_actuation=True)
     r_enabled = enabled.process(TelemetryEvent("t2", "ward", "cam", "loitering", 0.9))
     assert r_enabled["payload"]["mode"] == "LIVE_MOCK"
+
+
+def test_cli_audit_out_roundtrip(tmp_path, monkeypatch, capsys):
+    import sys
+    from safezone import cli
+
+    out_file = tmp_path / "audit.jsonl"
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "safezone.cli",
+            "--profile", "profiles/workplace.yaml",
+            "--scenario", "simulator/scenarios/tailgating.jsonl",
+            "--audit-out", str(out_file),
+        ],
+    )
+    cli.main()
+    captured = capsys.readouterr().out
+    assert "AUDIT_CHAIN_VALID=True" in captured
+    assert out_file.exists()
+    assert cli.verify_jsonl_ledger(out_file) is True
