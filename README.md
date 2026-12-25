@@ -28,3 +28,7 @@ Followed by: `AUDIT_CHAIN_VALID=True`
 ## Recommended GitHub Topics
 
 `security` · `facility-management` · `policy-engine` · `audit-log` · `python` · `edge-ai`
+
+## Architecture
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the dataflow and fail-safe diagram.
