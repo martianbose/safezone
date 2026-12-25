@@ -1,3 +1,4 @@
+from dataclasses import replace
 from pathlib import Path
 from safezone.engine import FacilityEngine, load_policy
 from safezone.models import TelemetryEvent
@@ -9,7 +10,7 @@ def test_life_safety_overrides_containment_and_preserves_chain():
 
     r1 = engine.process(TelemetryEvent("t1", "lobby", "cv", "tailgating", 0.95))
     assert r1["payload"]["action"] == "ALERT_AND_PROMPT"
-    assert r1["payload"]["mode"] == "LIVE_MOCK"
+    assert r1["payload"]["mode"] == "DRY_RUN"
 
     r2 = engine.process(TelemetryEvent("t2", "lobby", "badge", "mismatch", 0.95))
     assert r2["payload"]["action"] == "CONTAINMENT_HOLD_TTL"
@@ -30,8 +31,12 @@ def test_audit_ledger_detects_tampering():
     assert engine.ledger.verify() is False
 
 
-def test_policy_dry_run_blocks_live_mock_actuation():
+def test_live_mock_requires_both_policy_and_opt_in():
     policy = load_policy(Path("profiles/hospital.yaml"))
-    engine = FacilityEngine(policy=policy, allow_actuation=True)
-    r = engine.process(TelemetryEvent("t1", "ward", "cam", "loitering", 0.9))
-    assert r["payload"]["mode"] == "DRY_RUN"
+    blocked = FacilityEngine(policy=policy, allow_actuation=True)
+    r_blocked = blocked.process(TelemetryEvent("t1", "ward", "cam", "loitering", 0.9))
+    assert r_blocked["payload"]["mode"] == "DRY_RUN"
+
+    enabled = FacilityEngine(policy=replace(policy, dry_run=False), allow_actuation=True)
+    r_enabled = enabled.process(TelemetryEvent("t2", "ward", "cam", "loitering", 0.9))
+    assert r_enabled["payload"]["mode"] == "LIVE_MOCK"
